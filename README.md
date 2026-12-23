@@ -2,17 +2,18 @@
   <img src="site/img/logo-palm-beach.png" width="96" height="96" alt="">
 </p>
 
-<h1 align="center">Arcadia</h1>
+<h1 align="center">Arcadia Launcher</h1>
 
 <p align="center">
-  <b>A free game launcher for Windows that puts all your PC games in one library.</b><br>
-  Steam, Epic, GOG, Ubisoft, itch, and any game you add yourself. No account needed.
+  <b>A free game launcher and library for Windows 10 and 11 that puts all your PC games in one place.</b><br>
+  Steam, Epic Games, GOG, Ubisoft Connect, itch.io, emulators, and any game you add yourself. 37 themes. No account needed.
 </p>
 
 <p align="center">
   <a href="https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe"><b>Download Arcadia.exe</b></a> ·
   <a href="https://arcadia-launcher.vercel.app">Website</a> ·
-  <a href="https://github.com/ArcadiaLauncher/Arcadia/releases">What's new</a> ·
+  <a href="https://arcadia-launcher.vercel.app/themes">All 37 themes</a> ·
+  <a href="https://arcadia-launcher.vercel.app/whats-new">What's new</a> ·
   <a href="https://github.com/ArcadiaLauncher/Arcadia/issues">Report a problem</a>
 </p>
 
@@ -93,7 +94,7 @@ The result must match `Arcadia.exe.sha256` in the [newest release](https://githu
 
 ### Your look
 
-![The themes page in Settings](site/img/themes.webp)
+[![Arcadia in twelve of its themes](site/img/themes-wall.webp)](https://arcadia-launcher.vercel.app/themes)
 
 - **37 themes,** from quiet dark ones to moving beaches, snow and northern lights.
 - **Try before you keep:** click a theme and all of Arcadia wears it. Apply it or go back.

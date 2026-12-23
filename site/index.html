@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arcadia: free game launcher for Windows</title>
-<meta name="description" content="Arcadia shows your Steam, Epic, GOG, Ubisoft and itch games in one library. Free for Windows 10 and 11, no account. Download it with a short step-by-step guide.">
+<title>Arcadia Launcher: all your PC games in one place, free for Windows</title>
+<meta name="description" content="Arcadia is a free game launcher for Windows 10 and 11. It puts your Steam, Epic, GOG, Ubisoft and itch games in one library, with 37 themes and no account.">
 <link rel="canonical" href="https://arcadia-launcher.vercel.app/">
 <meta name="theme-color" content="#0d1a22">
+<meta property="og:site_name" content="Arcadia Launcher">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Arcadia: all your PC games in one place">
+<meta property="og:title" content="Arcadia Launcher: all your PC games in one place">
 <meta property="og:description" content="A free game launcher for Windows. Steam, Epic, GOG, Ubisoft, itch and your own games in one library.">
 <meta property="og:url" content="https://arcadia-launcher.vercel.app/">
 <meta property="og:image" content="https://arcadia-launcher.vercel.app/og.jpg">
@@ -18,40 +19,53 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="stylesheet" href="/themes.css">
 <link rel="stylesheet" href="/site.css">
+<script src="/scenes.js" defer></script>
+<script src="/scene.js" defer></script>
 <script src="/site.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Arcadia",
-  "alternateName": "Arcadia Launcher",
-  "description": "A free game launcher for Windows that shows Steam, Epic, GOG, Ubisoft, itch and your own games in one library.",
-  "applicationCategory": "GameApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "url": "https://arcadia-launcher.vercel.app/",
-  "downloadUrl": "https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe",
-  "image": "https://arcadia-launcher.vercel.app/og.jpg",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  "@graph": [
+    { "@type": "WebSite", "name": "Arcadia Launcher", "alternateName": "Arcadia", "url": "https://arcadia-launcher.vercel.app/" },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Arcadia Launcher",
+      "alternateName": "Arcadia",
+      "description": "A free game launcher for Windows that shows Steam, Epic, GOG, Ubisoft, itch and your own games in one library.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "url": "https://arcadia-launcher.vercel.app/",
+      "sameAs": "https://github.com/ArcadiaLauncher/Arcadia",
+      "downloadUrl": "https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe",
+      "releaseNotes": "https://arcadia-launcher.vercel.app/whats-new",
+      "image": "https://arcadia-launcher.vercel.app/og.jpg",
+      "screenshot": ["https://arcadia-launcher.vercel.app/img/home-palm-beach.webp", "https://arcadia-launcher.vercel.app/img/big.webp"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
 }
 </script>
 </head>
 <body>
+<canvas class="scene" data-scene aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
   <a class="brand" href="/" aria-label="Arcadia, start page"><img class="logo" src="/img/logo-palm-beach.png" width="40" height="40" alt=""><span>Arcadia</span></a>
-  <nav aria-label="On this page">
-    <a href="#guide">Download guide</a>
+  <nav aria-label="Main">
     <a href="#features">What it does</a>
-    <a href="#questions">Questions</a>
+    <a href="/themes">Themes</a>
+    <a href="#guide">Install</a>
+    <a href="/whats-new">What’s new</a>
   </nav>
 </header>
 
 <main id="main">
 <section class="hero">
   <div class="pitch">
-    <h1>All your games in one place</h1>
+    <h1>All your PC games <span>in one place</span></h1>
     <div class="get">
       <p class="lead">Arcadia puts your Steam, Epic, GOG, Ubisoft and itch games in one library, next to the ones you added yourself. It’s free, and you don’t need an account.</p>
       <p class="actions">
@@ -68,7 +82,7 @@
   </div>
 
   <fieldset class="themes" data-themes hidden>
-    <legend>Try a theme on. Eight of the 37 that come with it:</legend>
+    <legend>Try a theme on. The backgrounds move in Arcadia too.</legend>
     <div class="row">
       <button type="button" data-set="palm-beach" aria-pressed="true"><i></i>Palm Beach</button>
       <button type="button" data-set="midnight" aria-pressed="false"><i></i>Midnight</button>
@@ -79,6 +93,7 @@
       <button type="button" data-set="campfire" aria-pressed="false"><i></i>Campfire</button>
       <button type="button" data-set="meadow" aria-pressed="false"><i></i>Meadow</button>
     </div>
+    <p class="under"><a href="/themes">See all 37 themes</a><button class="plain" type="button" data-pause hidden>Pause the background</button></p>
   </fieldset>
   <figure class="window">
     <img data-shot src="/img/home-palm-beach.webp" srcset="/img/home-palm-beach-800.webp 800w, /img/home-palm-beach.webp 1400w" sizes="(min-width: 1240px) 1160px, 94vw" width="1400" height="900" alt="Arcadia’s home page: a large picture of the game played last, with a Play button, and the library below it" fetchpriority="high">
@@ -86,8 +101,63 @@
   <p class="note">The games in these pictures are made up.</p>
 </section>
 
+<section class="features" id="features">
+  <div class="show">
+    <div class="tell">
+      <h2>Steam, Epic, GOG, Ubisoft and itch in one library</h2>
+      <div>
+        <p>Arcadia finds the games you have installed and adds them with their covers. Filter by shop, by what’s installed, or by what you want to play next. Give games stars, notes and collections.</p>
+        <p>Games you install or remove show up by themselves. Any other game goes in when you drop it onto the window, and emulator games fit in too if you already have the emulator.</p>
+      </div>
+    </div>
+    <img loading="lazy" src="/img/show-library.webp" srcset="/img/show-library-700.webp 700w, /img/show-library.webp 1150w" sizes="(min-width: 1240px) 1160px, 94vw" width="1150" height="560" alt="Arcadia’s library: twelve game covers with playtime, and filters for shop, favorites and what you’re playing">
+  </div>
+
+  <div class="show looks">
+    <div class="tell">
+      <h2>It looks the way you want</h2>
+      <div>
+        <p>Pick one of 37 themes, or describe your own in a few words. Click one and all of Arcadia tries it on; you keep it or go back.</p>
+        <p><a class="button" href="/themes">See all 37 themes</a></p>
+      </div>
+    </div>
+    <a class="wall" href="/themes" aria-label="See all 37 themes"><img loading="lazy" src="/img/themes/lantern-festival.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/ocean-waves.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/pixel-quest.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/winter-night.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/maple-forest.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/party-night.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/daylight.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/hyperspace.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/tropical-night.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/sweetheart.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/terminal.webp" width="760" height="489" alt=""><img loading="lazy" src="/img/themes/golden-sunset.webp" width="760" height="489" alt=""></a>
+  </div>
+</section>
+
+<section class="couch">
+  <img loading="lazy" src="/img/big.webp" srcset="/img/big-800.webp 800w, /img/big.webp 1600w" sizes="100vw" width="1600" height="900" alt="Big Screen: a large picture of the chosen game, and rows of covers below it">
+  <div class="tell">
+    <h2>Big Screen for the couch</h2>
+    <p>A full-screen view with large covers, made for a controller or the arrow keys. You choose which rows of games it has.</p>
+  </div>
+</section>
+
+<section class="extras">
+  <div class="two">
+    <article>
+      <img loading="lazy" src="/img/show-stats.webp" width="1110" height="720" alt="The stats page: hours this year, games played, achievements, and bars for the most played games">
+      <h2>Your playtime, all together</h2>
+      <p>Hours per game and shop, your most played games, and your year so far. Arcadia counts the time itself for games whose shop doesn’t.</p>
+    </article>
+    <article>
+      <img loading="lazy" src="/img/show-game.webp" width="1110" height="720" alt="A game’s own page: a wide picture, a Play button, your rating, its status and private notes">
+      <h2>A page for every game</h2>
+      <p>Its artwork, your rating and notes, screenshots, Steam achievements and mods from Thunderstore.</p>
+    </article>
+  </div>
+  <dl class="also">
+    <div><dt>Open it from anywhere</dt><dd>Press Ctrl+Alt+Home in any program and Arcadia is there.</dd></div>
+    <div><dt>Light while you play</dt><dd>Arcadia rests in the tray, and launcher windows stay out of the way.</dd></div>
+    <div><dt>Downloads in one place</dt><dd>See how far Steam’s downloads are, also on Arcadia’s taskbar button.</dd></div>
+    <div><dt>Friends</dt><dd>Swap a code and see what each other is playing. Off until you switch it on.</dd></div>
+    <div><dt>Free games</dt><dd>See what Epic is giving away this week.</dd></div>
+    <div><dt>No account</dt><dd>Your library and playtime stay on your PC.</dd></div>
+  </dl>
+</section>
+
 <section class="guide" id="guide">
-  <h2>Download guide</h2>
+  <h2>How to install Arcadia</h2>
   <p class="intro">Four steps. Your browser and Windows will each ask whether you trust the file, because Arcadia is new to them. Here’s what to click.</p>
   <ol class="steps">
     <li>
@@ -96,6 +166,7 @@
         <p>You get one file, <b>Arcadia.exe</b>. There’s no installer.</p>
         <p><a class="button main" data-download href="https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe">Download for Windows</a></p>
       </div>
+      <div class="file" aria-hidden="true"><img class="logo" src="/img/logo-palm-beach.png" width="56" height="56" alt=""><span><b>Arcadia.exe</b><span data-size>22 MB</span></span></div>
     </li>
     <li>
       <div class="say">
@@ -132,6 +203,7 @@
         <p>Arcadia finds your Steam, Epic, GOG, Ubisoft and itch games by itself. For any other game, drop its .exe onto the window.</p>
         <p>Right-click Arcadia on the taskbar and pin it, so you find it again. From now on it tells you about new versions and updates itself.</p>
       </div>
+      <img class="peek" loading="lazy" src="/img/show-play.webp" width="640" height="330" alt="The game you played last at the top of Arcadia, with its Play button">
     </li>
   </ol>
 
@@ -152,55 +224,27 @@
   </div>
 </section>
 
-<section class="features" id="features">
-  <h2>What it does</h2>
-  <article class="wide">
-    <div>
-      <h3>One library for every shop</h3>
-      <p>Filter by shop, by what’s installed, or by what you want to play next. Give games stars, notes and collections. Games you install or remove show up by themselves.</p>
-      <p>Emulator games fit in too, if you already have the emulator and the games.</p>
-    </div>
-    <img loading="lazy" src="/img/library.webp" srcset="/img/library-800.webp 800w, /img/library.webp 1400w" sizes="(min-width: 900px) 60vw, 94vw" width="1400" height="900" alt="The library page with twelve games and filters for shop and status">
-  </article>
-  <article class="wide">
-    <div>
-      <h3>It looks the way you want</h3>
-      <p>Pick one of 37 themes, or describe your own in a few words. Click one and all of Arcadia tries it on; you keep it or go back.</p>
-      <p>Backgrounds can move: snow, fish, falling leaves, northern lights and 25 more.</p>
-    </div>
-    <img loading="lazy" src="/img/themes.webp" srcset="/img/themes-800.webp 800w, /img/themes.webp 1400w" sizes="(min-width: 900px) 60vw, 94vw" width="1400" height="900" alt="The themes page in Settings with small pictures of each theme">
-  </article>
-  <article class="wide">
-    <div>
-      <h3>Big Screen for the couch</h3>
-      <p>A full-screen view with large covers, made for a controller or the arrow keys.</p>
-    </div>
-    <img loading="lazy" src="/img/big.webp" srcset="/img/big-800.webp 800w, /img/big.webp 1400w" sizes="(min-width: 900px) 60vw, 94vw" width="1400" height="788" alt="Big Screen with one large game picture and a row of covers">
-  </article>
-  <dl class="also">
-    <div><dt>Playtime and stats</dt><dd>Hours per game and shop, your most played games, and your year so far.</dd></div>
-    <div><dt>Achievements</dt><dd>Your Steam achievements on each game’s page.</dd></div>
-    <div><dt>Mods</dt><dd>Find and install mods from Thunderstore, with everything they need.</dd></div>
-    <div><dt>Friends</dt><dd>Swap a code and see what each other is playing. Off until you switch it on.</dd></div>
-    <div><dt>Light while you play</dt><dd>Arcadia rests in the tray, and launcher windows stay out of the way.</dd></div>
-    <div><dt>Free games</dt><dd>See what Epic is giving away this week.</dd></div>
-  </dl>
-</section>
-
 <section class="questions" id="questions">
   <h2>Questions</h2>
   <details><summary>Do I still need Steam or Epic?</summary><p>Yes. Your Steam, Epic and Ubisoft games still start through their own launcher. Arcadia opens it for you and keeps its window out of the way.</p></details>
+  <details><summary>Is it like Playnite or GOG Galaxy?</summary><p>The idea is the same: all your games in one list. Arcadia is one small file, needs no account, and puts a lot of care into how it looks. Playnite reads more shops by itself, such as EA, Battle.net and Xbox, so it’s the better choice if most of your games are there.</p></details>
   <details><summary>Which shops work?</summary><p>Steam, Epic, GOG, Ubisoft and itch. Games from EA, Battle.net and Xbox aren’t found by themselves yet.</p></details>
   <details><summary>What does Arcadia send over the internet?</summary><p>There’s no account and no tracking. Your library and playtime stay on your PC. Arcadia sends a game’s name to look up its cover, and asks GitHub for new versions. If you switch on Friends, your name and the game you’re playing go to your friends through ntfy.sh, a public relay.</p></details>
   <details><summary>How do I remove it?</summary><p>If you turned on “Start Arcadia with Windows”, turn it off in Settings. Right-click Arcadia’s icon by the clock, choose <b>Quit Arcadia</b>, and delete Arcadia.exe. Your library and playtime are in <code>%LOCALAPPDATA%\Arcadia</code>; delete that folder too if you don’t want to keep them. Your games stay where they are.</p></details>
   <details><summary>Does it run on a Mac, Linux or a phone?</summary><p>No, only on Windows 10 and 11.</p></details>
   <details><summary>Something doesn’t work</summary><p><a href="https://github.com/ArcadiaLauncher/Arcadia/issues">Tell us on GitHub</a>. Say what you did and what happened. Settings has a button that opens Arcadia’s error log, which helps a lot.</p></details>
 </section>
+
+<section class="last">
+  <h2>Your games are waiting</h2>
+  <p class="actions"><a class="button main" data-download href="https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe">Download for Windows</a><a class="button" href="#guide">How to install it</a></p>
+  <p class="facts" data-facts>For Windows 10 and 11, about 22 MB.</p>
+</section>
 </main>
 
 <footer>
-  <p><a href="https://github.com/ArcadiaLauncher/Arcadia/releases">All versions and what’s new</a> <a href="https://github.com/ArcadiaLauncher/Arcadia">Arcadia on GitHub</a></p>
-  <p class="small">This page asks GitHub which version is the newest. It sets no cookies. Arcadia isn’t connected with Valve, Epic Games, GOG, Ubisoft, itch or Microsoft; their names belong to them.</p>
+  <p><a href="/themes">Themes</a> <a href="/whats-new">What’s new</a> <a href="https://github.com/ArcadiaLauncher/Arcadia">Arcadia on GitHub</a> <a href="https://github.com/ArcadiaLauncher/Arcadia/issues">Report a problem</a></p>
+  <p class="small">This site asks GitHub which version is the newest. It sets no cookies. Arcadia isn’t connected with Valve, Epic Games, GOG, Ubisoft, itch or Microsoft; their names belong to them.</p>
 </footer>
 </body>
 </html>
