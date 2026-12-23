@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arcadia-launcher.vercel.app/sitemap.xml

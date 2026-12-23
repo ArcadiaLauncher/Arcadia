@@ -1,0 +1,59 @@
+// The page works without this file. It adds the themes, the right browser's steps and the newest version's number.
+const page = document.documentElement, all = (q) => [...document.querySelectorAll(q)], one = (q) => document.querySelector(q);
+page.classList.add("js");
+
+// ---- themes: the page and the picture change together
+const shot = one("[data-shot]"), logo = one(".logo");
+const from = (t) => `/img/home-${t}-800.webp 800w, /img/home-${t}.webp 1400w`;
+let wanted = "palm-beach";
+function wear(theme, keep = true) {
+  if (!one(`[data-set="${theme}"]`)) return;
+  wanted = theme;
+  all("[data-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === theme));
+  const next = new Image();
+  next.className = "coming"; next.alt = ""; next.sizes = shot.sizes; next.srcset = from(theme); next.src = `/img/home-${theme}.webp`;
+  next.decode().catch(() => {}).then(() => {
+    if (wanted !== theme) return;
+    page.dataset.theme = theme;
+    logo.src = `/img/logo-${theme}.png`;
+    one('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue("--bg").trim();
+    shot.after(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add("here")));
+    setTimeout(() => { shot.srcset = next.srcset; shot.src = next.src; shot.decode().catch(() => {}).then(() => next.remove()); }, 400);
+  });
+  if (keep) try { sessionStorage.setItem("theme", theme); } catch { /* private window */ }
+}
+one("[data-themes]").hidden = false;
+all("[data-set]").forEach((b) => b.addEventListener("click", () => wear(b.dataset.set)));
+try { const t = sessionStorage.getItem("theme"); if (t && t !== wanted) wear(t, false); } catch { /* private window */ }
+
+// ---- the steps for the browser this is
+const agent = navigator.userAgent;
+const browser = /OPR\//.test(agent) ? "opera" : /Edg\//.test(agent) ? "edge" : /Firefox\//.test(agent) ? "firefox" : /Chrome\//.test(agent) ? "chrome" : "edge";
+function tab(name) {
+  all("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === name));
+  all("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== name; });
+}
+one("[data-tabs]").hidden = false;
+all("[data-tab]").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
+tab(browser);
+
+// ---- not a Windows PC: offer to send the link there
+if (!/Windows NT/.test(agent)) {
+  one("[data-elsewhere]").hidden = false;
+  one("[data-share]").addEventListener("click", async () => {
+    const link = location.origin + "/";
+    try {
+      if (navigator.share) await navigator.share({ title: "Arcadia for Windows", url: link });
+      else { await navigator.clipboard.writeText(link); one("[data-shared]").textContent = "Link copied."; }
+    } catch (e) { if (e.name !== "AbortError") one("[data-shared]").textContent = link; }
+  });
+}
+
+// ---- the newest version, from GitHub. If GitHub doesn't answer, the text that's there stays.
+fetch("https://api.github.com/repos/ArcadiaLauncher/Arcadia/releases/latest").then((r) => r.ok ? r.json() : Promise.reject()).then((r) => {
+  const exe = r.assets.find((a) => a.name === "Arcadia.exe");
+  if (!exe) return;
+  const day = new Date(r.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  one("[data-facts]").textContent = `Version ${r.tag_name.replace(/^v/, "")} for Windows 10 and 11, ${Math.round(exe.size / 1048576)} MB. Released ${day}.`;
+}).catch(() => {});
