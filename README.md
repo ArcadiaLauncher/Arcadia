@@ -104,7 +104,7 @@ The result must match `Arcadia.exe.sha256` in the [newest release](https://githu
 
 ### Big Screen
 
-![Big Screen with one large game picture and a row of covers](site/img/big.webp)
+![Big Screen with one large game picture, a row of covers and the start of the next row](site/img/big.webp)
 
 A full-screen view with large covers for the couch, made for a controller or the arrow keys. You choose which rows of games it has and in what order.
 
@@ -144,7 +144,7 @@ Arcadia doesn't replace Steam or Epic. Keep them installed: they still handle yo
 | Shift+Enter | Open the game's page |
 | Ctrl+Alt+Home | Open Arcadia from any program, or put it away again |
 | Ctrl+F | Search your games |
-| Ctrl+K | Quick launch: type a game and press Enter |
+| Ctrl+K | Quick launch: type a game or a setting and press Enter |
 | Ctrl+1 to Ctrl+8 | Go to a page |
 | Ctrl+R | Pick a random game |
 | Ctrl+B | Pick from Want to Play |
@@ -152,7 +152,7 @@ Arcadia doesn't replace Steam or Epic. Keep them installed: they still handle yo
 | Ctrl+Shift+F | Focus Mode: hide everything but your games |
 | F1 | Show all shortcuts. Click one to change it. |
 
-With an Xbox-style controller, the stick or D-pad moves, A plays, B goes back, X opens the game's page, Y marks a favourite, and LB and RB change the page.
+With an Xbox-style controller, the stick or D-pad moves, A plays, B goes back, X opens the game's page or a theme's menu, Y marks a favourite, and LB and RB change the page.
 
 ## Privacy
 
