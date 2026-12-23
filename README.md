@@ -105,7 +105,7 @@ The result must match `Arcadia.exe.sha256` in the [newest release](https://githu
 
 ![Big Screen with one large game picture and a row of covers](site/img/big.webp)
 
-A full-screen view with large covers for the couch, made for a controller or the arrow keys.
+A full-screen view with large covers for the couch, made for a controller or the arrow keys. You choose which rows of games it has and in what order.
 
 ### And more
 
@@ -117,7 +117,7 @@ A full-screen view with large covers for the couch, made for a controller or the
 | **Emulators** | Shows your own console games next to your PC games. It knows 24 emulators and fills in their settings. You bring the emulator and the games. |
 | **Friends** | Swap a code, see what each other is playing and send invites. Off until you switch it on. |
 | **Discord** | Shows what you're playing on your profile. Off until you set it up. |
-| **Downloads** | One page with progress, speed and time left for Steam's downloads and Arcadia's own. |
+| **Downloads** | One page with progress, speed and time left for Steam's downloads, new games from Epic and Arcadia's own. Arcadia's taskbar button shows how far it is. |
 | **Out of the way** | Rests in the tray, and keeps launcher windows small while a game starts. |
 | **Free games** | Shows what Epic is giving away this week. |
 
@@ -141,6 +141,7 @@ Arcadia doesn't replace Steam or Epic. Keep them installed: they still handle yo
 | --- | --- |
 | Arrow keys, Enter | Choose a game and play it |
 | Shift+Enter | Open the game's page |
+| Ctrl+Alt+Home | Open Arcadia from any program, or put it away again |
 | Ctrl+F | Search your games |
 | Ctrl+K | Quick launch: type a game and press Enter |
 | Ctrl+1 to Ctrl+8 | Go to a page |
@@ -191,7 +192,7 @@ Arcadia keeps an error log: Settings > General > **Open error log**. The names o
 - Games from EA, Battle.net and Xbox aren't found by themselves.
 - It runs only on Windows.
 - Time you play without starting the game from Arcadia isn't counted. Hours that Steam counts still show.
-- Epic's downloads don't show up on the Downloads page.
+- When Epic updates a game you already have, Arcadia can't show how far it is. Showing Epic's downloads is new and has only been tested with sample files so far.
 - Emulator and controller support are new and haven't been tried with many devices. If something is off, please [tell us](https://github.com/ArcadiaLauncher/Arcadia/issues).
 
 ## About this repository
