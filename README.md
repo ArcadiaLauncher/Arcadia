@@ -1,21 +1,201 @@
-# Arcadia
+<p align="center">
+  <img src="site/img/logo-palm-beach.png" width="96" height="96" alt="">
+</p>
 
-A free game launcher for Windows 10 and 11. It shows your Steam, Epic, GOG, Ubisoft and itch games in one library, next to the ones you add yourself.
+<h1 align="center">Arcadia</h1>
 
-**[Website and download guide](https://arcadia-launcher.vercel.app)** · **[Download Arcadia.exe](https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe)** · [What's new](https://github.com/ArcadiaLauncher/Arcadia/releases)
+<p align="center">
+  <b>A free game launcher for Windows that puts all your PC games in one library.</b><br>
+  Steam, Epic, GOG, Ubisoft, itch, and any game you add yourself. No account needed.
+</p>
 
-![Arcadia's home page with a library of games](site/og.jpg)
+<p align="center">
+  <a href="https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe"><b>Download Arcadia.exe</b></a> ·
+  <a href="https://arcadia-launcher.vercel.app">Website</a> ·
+  <a href="https://github.com/ArcadiaLauncher/Arcadia/releases">What's new</a> ·
+  <a href="https://github.com/ArcadiaLauncher/Arcadia/issues">Report a problem</a>
+</p>
+
+![Arcadia's home page: the game played last with a Play button, and the library below it](site/img/home-palm-beach.webp)
+
+<p align="center"><sub>The games in these pictures are made up.</sub></p>
+
+## Contents
+
+- [Install it](#install-it)
+- [What it does](#what-it-does)
+- [Which games it finds](#which-games-it-finds)
+- [Keyboard and controller](#keyboard-and-controller)
+- [Privacy](#privacy)
+- [Updating](#updating)
+- [Removing it](#removing-it)
+- [If something goes wrong](#if-something-goes-wrong)
+- [What it can't do yet](#what-it-cant-do-yet)
 
 ## Install it
 
-1. Download `Arcadia.exe` and move it to a folder where it can stay.
-2. Open it. Windows says it doesn't know the program: click **More info**, then **Run anyway**.
-3. Arcadia finds your games. For any other game, drop its .exe onto the window.
+You need Windows 10 or 11. Arcadia is one file of about 22 MB. There's no installer, and you don't need Python or anything else.
 
-Something doesn't work? [Tell us](https://github.com/ArcadiaLauncher/Arcadia/issues).
+1. **Download [Arcadia.exe](https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe).** This link always gets the newest version.
+2. **Keep the file if your browser asks.** The words can differ a little from one version to the next.
 
-## In this repository
+   | Browser | What to click |
+   | --- | --- |
+   | Edge | Point at the file in the downloads list, then **…** > **Keep** > **Show more** > **Keep anyway** |
+   | Chrome | Open the downloads list, click the file, and choose to **keep** or **download** it anyway |
+   | Firefox | Open the downloads list, click the arrow beside the file, then **Allow download** |
+   | Opera | Choose to **keep** the file in the downloads list |
 
-- `site/`: the website, plain files without a build step. Vercel publishes every push to `main`.
-- `vercel.json`: the website's settings and security headers.
-- The releases hold the program. The games in the pictures are made up, and their covers were drawn for this site.
+3. **Move it to a folder where it can stay,** such as a new one in Documents. Don't use Program Files, because Arcadia couldn't update itself there.
+4. **Open it.** Windows shows a blue window, "Windows protected your PC". Click **More info**, then **Run anyway**. It asks only the first time.
+5. **Play.** Arcadia finds your games by itself. To add any other game, drop its .exe onto the window.
+
+Tip: right-click Arcadia on the taskbar and pin it, so you find it again.
+
+<details>
+<summary><b>Why does Windows warn me?</b></summary>
+
+Windows knows a program by its signature or by how many people use it. Arcadia has no paid signature, and it's young. The warning means "unknown", not "virus found". Only click past it for a file you got from this page or from [Arcadia's website](https://arcadia-launcher.vercel.app).
+
+</details>
+
+<details>
+<summary><b>There's no "Run anyway"</b></summary>
+
+Click **More info** first. If the button still isn't there, your PC probably has Smart App Control switched on. It blocks programs without a signature, so Arcadia can't start there.
+
+</details>
+
+<details>
+<summary><b>Check that the file is the real one</b></summary>
+
+Open PowerShell in the folder with the file and run:
+
+```powershell
+Get-FileHash .\Arcadia.exe
+```
+
+The result must match `Arcadia.exe.sha256` in the [newest release](https://github.com/ArcadiaLauncher/Arcadia/releases/latest). Capital and small letters don't matter.
+
+</details>
+
+## What it does
+
+### Your library
+
+![The library page with twelve games and filters](site/img/library.webp)
+
+- **Everything together:** filter by shop, by what's installed or by status, and sort and search.
+- **It keeps itself up to date:** games you install, update or remove show up while Arcadia is open.
+- **Sort your games out:** favourites, ratings, tags, collections, notes, and a status such as Want to Play or Finished.
+- **Can't decide?** Pick for me chooses a game for you, and For You suggests new ones based on what you play.
+- **Library Health** finds games that can't start, doubles and missing covers, and suggests a fix.
+
+### Your look
+
+![The themes page in Settings](site/img/themes.webp)
+
+- **37 themes,** from quiet dark ones to moving beaches, snow and northern lights.
+- **Try before you keep:** click a theme and all of Arcadia wears it. Apply it or go back.
+- **Make your own:** change colours, fonts, shapes, backgrounds, effects, sounds, the sidebar and the home page. Or describe a theme in a few words.
+- **Swap looks:** save themes and profiles as files and share them.
+- **Changes with the day,** if you like: one theme for the morning and another for the night.
+
+### Big Screen
+
+![Big Screen with one large game picture and a row of covers](site/img/big.webp)
+
+A full-screen view with large covers for the couch, made for a controller or the arrow keys.
+
+### And more
+
+| | |
+| --- | --- |
+| **Playtime and stats** | Counts the time of games you start from Arcadia, and shows your most played games, hours per shop and biggest games on disk. |
+| **Achievements** | Your Steam achievements on each game's page. |
+| **Mods** | Find and install mods for hundreds of games from Thunderstore, plus Kerbal Space Program and Geometry Dash. Arcadia brings what a mod needs and removes exactly what it installed. |
+| **Emulators** | Shows your own console games next to your PC games. It knows 24 emulators and fills in their settings. You bring the emulator and the games. |
+| **Friends** | Swap a code, see what each other is playing and send invites. Off until you switch it on. |
+| **Discord** | Shows what you're playing on your profile. Off until you set it up. |
+| **Downloads** | One page with progress, speed and time left for Steam's downloads and Arcadia's own. |
+| **Out of the way** | Rests in the tray, and keeps launcher windows small while a game starts. |
+| **Free games** | Shows what Epic is giving away this week. |
+
+## Which games it finds
+
+| From | Found by itself | How it starts |
+| --- | --- | --- |
+| Steam | Yes | Through Steam |
+| Epic Games | Yes | Through Epic's launcher |
+| Ubisoft | Yes | Through Ubisoft Connect |
+| GOG, itch | Yes | From Arcadia |
+| Your own games | Drop the .exe onto the window once | Directly |
+| Emulator games | After you add the emulator in Settings > Library | Through the emulator |
+| EA, Battle.net, Xbox | Not yet | |
+
+Arcadia doesn't replace Steam or Epic. Keep them installed: they still handle your sign-in, downloads and updates.
+
+## Keyboard and controller
+
+| Keys | What they do |
+| --- | --- |
+| Arrow keys, Enter | Choose a game and play it |
+| Shift+Enter | Open the game's page |
+| Ctrl+F | Search your games |
+| Ctrl+K | Quick launch: type a game and press Enter |
+| Ctrl+1 to Ctrl+8 | Go to a page |
+| Ctrl+R | Pick a random game |
+| Ctrl+B | Pick from Want to Play |
+| Ctrl+, | Find a setting |
+| Ctrl+Shift+F | Focus Mode: hide everything but your games |
+| F1 | Show all shortcuts. Click one to change it. |
+
+With an Xbox-style controller, the stick or D-pad moves, A plays, B goes back, X opens the game's page, Y marks a favourite, and LB and RB change the page.
+
+## Privacy
+
+There's no account, no tracking and no advertising. Your library, playtime and notes are stored only on your PC, in `%LOCALAPPDATA%\Arcadia`. Arcadia goes online for these things:
+
+| When | Where | What it sends |
+| --- | --- | --- |
+| Looking for covers and game details | Steam's store | The game's name or its Steam number |
+| Suggesting games in For You | Steam's public charts | No personal details |
+| Checking for a new version | GitHub | Nothing about you or your games |
+| Showing this week's free games | Epic's store | Nothing about you or your games |
+| Looking for mods | Thunderstore, SpaceDock, Geode, Steam | Which game or mod you're looking at |
+| Friends, only if you switch it on | [ntfy.sh](https://ntfy.sh), a public relay | Your display name, your friend code, the game you're playing, and invites |
+
+As with any website, those services also see your internet address.
+
+## Updating
+
+Arcadia looks for a new version when it starts and every 6 hours after that. It shows what's new and asks first. If you say yes, it downloads the new version, checks that the file is intact, and opens again. Your library and settings stay.
+
+## Removing it
+
+1. If you switched on **Start Arcadia with Windows**, switch it off in Settings > General.
+2. Right-click Arcadia's icon by the clock and choose **Quit Arcadia**.
+3. Delete `Arcadia.exe`.
+4. To remove your library, playtime and settings too, delete the folder `%LOCALAPPDATA%\Arcadia`.
+
+Your games stay where they are.
+
+## If something goes wrong
+
+[Open an issue](https://github.com/ArcadiaLauncher/Arcadia/issues) and say what you did, what happened, and which version you have. You need a GitHub account for that, and everyone can read what you write.
+
+Arcadia keeps an error log: Settings > General > **Open error log**. The names of your games, folders and friend codes are left out of it, but have a look before you post it.
+
+## What it can't do yet
+
+- Games from EA, Battle.net and Xbox aren't found by themselves.
+- It runs only on Windows.
+- Time you play without starting the game from Arcadia isn't counted. Hours that Steam counts still show.
+- Epic's downloads don't show up on the Downloads page.
+- Emulator and controller support are new and haven't been tried with many devices. If something is off, please [tell us](https://github.com/ArcadiaLauncher/Arcadia/issues).
+
+## About this repository
+
+Arcadia is free to use, but its source code isn't public. This repository holds the [releases](https://github.com/ArcadiaLauncher/Arcadia/releases) and the website: `site/` has the pages, and `vercel.json` has the settings Vercel publishes them with.
+
+<sub>Arcadia isn't connected with Valve, Epic Games, GOG, Ubisoft, itch or Microsoft. Their names belong to them.</sub>
