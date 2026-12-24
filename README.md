@@ -181,7 +181,7 @@ In Arcadia, open **Settings > General** and choose **Uninstall Arcadia**. You ca
 - **Only if you say so:** your library, playtime and settings. Leave that off, and Arcadia finds them again when you come back.
 - **What always stays:** every game with its saves and mods, games friends sent you, and backups of your saves.
 
-Arcadia 1.17.0 and older have no uninstaller. There, quit Arcadia from its icon by the clock and delete `Arcadia.exe`.
+Arcadia 1.16.0 and older have no uninstaller. There, quit Arcadia from its icon by the clock and delete `Arcadia.exe`.
 
 ## If something goes wrong
 
