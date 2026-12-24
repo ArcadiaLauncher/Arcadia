@@ -1,6 +1,7 @@
 // The page works without this file. It adds the themes, the right browser's steps and the newest version's number.
 const page = document.documentElement, all = (q) => [...document.querySelectorAll(q)], one = (q) => document.querySelector(q);
 page.classList.add("js");
+const file = (path) => path;  // tools/pack.mjs puts the published names in here
 
 function dress(theme) {
   page.dataset.theme = theme;
@@ -10,18 +11,18 @@ function dress(theme) {
 // ---- the front page: the page and the picture change together
 const shot = one("[data-shot]");
 if (shot) {
-  const from = (t) => `/img/home-${t}-800.webp 800w, /img/home-${t}.webp 1400w`;
+  const from = (t) => `${file(`/img/home-${t}-800.webp`)} 800w, ${file(`/img/home-${t}.webp`)} 1400w`;
   let wanted = "palm-beach";
   const wear = (theme, keep = true) => {
     if (!one(`[data-set="${theme}"]`)) return;
     wanted = theme;
     all("[data-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === theme));
     const next = new Image();
-    next.className = "coming"; next.alt = ""; next.sizes = shot.sizes; next.srcset = from(theme); next.src = `/img/home-${theme}.webp`;
+    next.className = "coming"; next.alt = ""; next.sizes = shot.sizes; next.srcset = from(theme); next.src = file(`/img/home-${theme}.webp`);
     next.decode().catch(() => {}).then(() => {
       if (wanted !== theme) return;
       dress(theme);
-      all(".logo").forEach((l) => { l.src = `/img/logo-${theme}.png`; });
+      all(".logo").forEach((l) => { l.src = file(`/img/logo-${theme}.png`); });
       shot.after(next);
       requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add("here")));
       setTimeout(() => { shot.srcset = next.srcset; shot.src = next.src; shot.decode().catch(() => {}).then(() => next.remove()); }, 400);

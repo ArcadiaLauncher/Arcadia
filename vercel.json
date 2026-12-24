@@ -2,24 +2,151 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": "site",
-  "cleanUrls": true,
-  "redirects": [
-    { "source": "/download", "destination": "https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe", "permanent": false }
-  ],
-  "headers": [
+  "buildCommand": "node tools/pack.mjs",
+  "outputDirectory": "out",
+  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- site tools/pack.mjs vercel.json || exit 1",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "*": false
+    }
+  },
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" }
-      ]
+      "src": "^/(?!$|a/|[a-z-]{1,40}/?$|(?:index|themes|whats-new)\\.html$|img/(?:icon-180\\.png|home-palm-beach\\.webp|big\\.webp)$|(?:favicon\\.ico|og\\.jpg|robots\\.txt|sitemap\\.xml)$|google[0-9a-f]+\\.html$|\\.well-known/).*$",
+      "mitigate": {
+        "action": "deny"
+      }
     },
     {
-      "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "src": "^/(?!\\.well-known/).*$",
+      "methods": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS",
+        "TRACE",
+        "CONNECT",
+        "PROPFIND"
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/(?!robots\\.txt$).*$",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/(?!robots\\.txt$).*$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "curl/|[Ww]get|python|Python|aiohttp|httpx|[Ss]crapy|Go-http-client|Java/|libwww|lwp-|node-fetch|undici|axios/|^node|HeadlessChrome|PhantomJS|masscan|[Zz]grab|[Nn]ikto|sqlmap|[Nn]map|[Nn]uclei|ApacheBench|^hey/|k6/|^wrk|[Ll]ocust|[Ss]iege|JMeter|HTTrack"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/(?!robots\\.txt$).*$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|Amazonbot|[Mm]eta-[Ee]xternal[Aa]gent|Diffbot|ImagesiftBot|omgili|Timpibot|cohere-|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot|PetalBot|SeekportBot|serpstatbot|Barkrowler|ZoominfoBot"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/a/.*$",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-fetch-site",
+          "value": {
+            "eq": "cross-site"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "^/download/?$",
+      "status": 307,
+      "headers": {
+        "Location": "https://github.com/ArcadiaLauncher/Arcadia/releases/latest/download/Arcadia.exe"
+      }
+    },
+    {
+      "src": "^/index(?:\\.html)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/(themes|whats-new)(?:\\.html|/)$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "^/.*$",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "public, max-age=600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(?:img/.*|favicon\\.ico|og\\.jpg)$",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/a/.*$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(themes|whats-new)$",
+      "dest": "/$1.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/.*$",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }
