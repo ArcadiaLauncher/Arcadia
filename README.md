@@ -114,7 +114,7 @@ A full-screen view with large covers for the couch, made for a controller or the
 | --- | --- |
 | **Playtime and stats** | Counts the time of games you start from Arcadia, and shows your most played games, hours per shop and biggest games on disk. |
 | **Achievements** | Your Steam achievements on each game's page. |
-| **Mods** | Find and install mods for hundreds of games from Thunderstore, plus Kerbal Space Program and Geometry Dash. Arcadia brings what a mod needs and removes exactly what it installed. |
+| **Mods** | Find and install mods for hundreds of games from Thunderstore, plus Kerbal Space Program and Geometry Dash. Arcadia brings what a mod needs and removes exactly what it installed. Games that need a mod manager to start, such as Palworld, Astroneer and Balatro, start with their mods from Arcadia. |
 | **Emulators** | Shows your own console games next to your PC games. It knows 24 emulators and fills in their settings. You bring the emulator and the games. |
 | **Friends** | Swap a code, see what each other is playing and send invites. Off until you switch it on. |
 | **Discord** | Shows what you're playing on your profile. Off until you set it up. |
@@ -175,12 +175,13 @@ Arcadia looks for a new version when it starts and every 6 hours after that. It 
 
 ## Removing it
 
-1. If you switched on **Start Arcadia with Windows**, switch it off in Settings > General.
-2. Right-click Arcadia's icon by the clock and choose **Quit Arcadia**.
-3. Delete `Arcadia.exe`.
-4. To remove your library, playtime and settings too, delete the folder `%LOCALAPPDATA%\Arcadia`.
+In Arcadia, open **Settings > General** and choose **Uninstall Arcadia**. You can also find Arcadia in Windows' own list, under **Settings > Apps > Installed apps**.
 
-Your games stay where they are.
+- **What goes:** `Arcadia.exe`, its shortcuts, and starting with Windows.
+- **Only if you say so:** your library, playtime and settings. Leave that off, and Arcadia finds them again when you come back.
+- **What always stays:** every game with its saves and mods, games friends sent you, and backups of your saves.
+
+Arcadia 1.17.0 and older have no uninstaller. There, quit Arcadia from its icon by the clock and delete `Arcadia.exe`.
 
 ## If something goes wrong
 
@@ -194,7 +195,7 @@ Arcadia keeps an error log: Settings > General > **Open error log**. The names o
 - It runs only on Windows.
 - Time you play without starting the game from Arcadia isn't counted. Hours that Steam counts still show.
 - When Epic updates a game you already have, Arcadia can't show how far it is. Showing Epic's downloads is new and has only been tested with sample files so far.
-- Emulator and controller support are new and haven't been tried with many devices. If something is off, please [tell us](https://github.com/ArcadiaLauncher/Arcadia/issues).
+- Emulator and controller support are new and haven't been tried with many devices. Starting games such as Palworld with their mods is new too, and hasn't been tried with every game yet. If something is off, please [tell us](https://github.com/ArcadiaLauncher/Arcadia/issues).
 
 ## About this repository
 
