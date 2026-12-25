@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A free game launcher and library for Windows 10 and 11 that puts all your PC games in one place.</b><br>
-  Steam, Epic Games, GOG, Ubisoft Connect, itch.io, emulators, and any game you add yourself. 37 themes. No account needed.
+  Steam, Epic Games, GOG, Ubisoft Connect, itch.io, Xbox, EA, Battle.net, emulators, and any game you add yourself. 37 themes. No account needed.
 </p>
 
 <p align="center">
@@ -112,8 +112,13 @@ A full-screen view with large covers for the couch, made for a controller or the
 
 | | |
 | --- | --- |
-| **Playtime and stats** | Counts the time of games you start from Arcadia, and shows your most played games, hours per shop and biggest games on disk. |
-| **Achievements** | Your Steam achievements on each game's page. |
+| **Playtime and stats** | Counts the time of games you start from Arcadia, and shows your most played games, hours per shop, biggest games on disk and a calendar of the days you played. |
+| **Your year in games** | A look back over the whole screen that you can save as pictures. |
+| **Safe saves** | Suggests where each game keeps its saves. Once you say yes, it backs them up before you play and after you quit, and puts one back when you ask. |
+| **Copies of Arcadia** | Your library, hours, notes and look in one file a day. Put one back, or take it to another PC. |
+| **Tidy by itself** | Deletes old copies and save backups. The newest three of each always stay, and you choose the age and the size, or switch it off. |
+| **Screenshots** | All of them on one page, by month and by game. |
+| **Achievements** | Your Steam achievements on each game's page, and lists Steam no longer keeps on your PC brought back when you ask. |
 | **Mods** | Find and install mods for hundreds of games from Thunderstore, plus Kerbal Space Program and Geometry Dash. Arcadia brings what a mod needs and removes exactly what it installed. Games that need a mod manager to start, such as Palworld, Astroneer and Balatro, start with their mods from Arcadia. |
 | **Emulators** | Shows your own console games next to your PC games. It knows 24 emulators and fills in their settings. You bring the emulator and the games. |
 | **Friends** | Swap a code, see what each other is playing and send invites. Off until you switch it on. |
@@ -130,11 +135,12 @@ A full-screen view with large covers for the couch, made for a controller or the
 | Epic Games | Yes | Through Epic's launcher |
 | Ubisoft | Yes | Through Ubisoft Connect |
 | GOG, itch | Yes | From Arcadia |
+| Xbox app, EA app | Yes, new in 2.0 | From Arcadia |
+| Battle.net | Yes, new in 2.0 | Through Battle.net |
 | Your own games | Drop the .exe onto the window once | Directly |
 | Emulator games | After you add the emulator in Settings > Library | Through the emulator |
-| EA, Battle.net, Xbox | Not yet | |
 
-Arcadia doesn't replace Steam or Epic. Keep them installed: they still handle your sign-in, downloads and updates.
+Arcadia doesn't replace Steam, Epic or the other launchers. Keep them installed: they still handle your sign-in, downloads and updates.
 
 ## Keyboard and controller
 
@@ -165,6 +171,7 @@ There's no account, no tracking and no advertising. Your library, playtime and n
 | Checking for a new version | GitHub | Nothing about you or your games |
 | Showing this week's free games | Epic's store | Nothing about you or your games |
 | Looking for mods | Thunderstore, SpaceDock, Geode, Steam | Which game or mod you're looking at |
+| Bringing back achievement lists, only when you click for it | Steam's website | Your public Steam profile number |
 | Friends, only if you switch it on | [ntfy.sh](https://ntfy.sh), a public relay | Your display name, your friend code, the game you're playing, and invites |
 
 As with any website, those services also see your internet address.
@@ -191,7 +198,9 @@ Arcadia keeps an error log: Settings > General > **Open error log**. The names o
 
 ## What it can't do yet
 
-- Games from EA, Battle.net and Xbox aren't found by themselves.
+- Finding games from the Xbox app, the EA app and Battle.net is new and has only been tested with sample files so far. Only installed games show up.
+- For many games Arcadia finds no folder with saves. You can choose it yourself.
+- Backups stay on your PC. If its drive breaks, they're gone too, so keep a copy of Arcadia on another drive (Settings > General).
 - It runs only on Windows.
 - Time you play without starting the game from Arcadia isn't counted. Hours that Steam counts still show.
 - When Epic updates a game you already have, Arcadia can't show how far it is. Showing Epic's downloads is new and has only been tested with sample files so far.
@@ -201,4 +210,4 @@ Arcadia keeps an error log: Settings > General > **Open error log**. The names o
 
 Arcadia is free to use, but its source code isn't public. This repository holds the [releases](https://github.com/ArcadiaLauncher/Arcadia/releases) and the website: `site/` has the pages, and `vercel.json` has the settings Vercel publishes them with.
 
-<sub>Arcadia isn't connected with Valve, Epic Games, GOG, Ubisoft, itch or Microsoft. Their names belong to them.</sub>
+<sub>Arcadia isn't connected with Valve, Epic Games, GOG, Ubisoft, itch, Microsoft, Electronic Arts or Blizzard. Their names belong to them.</sub>
